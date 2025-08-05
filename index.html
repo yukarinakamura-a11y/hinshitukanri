@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>品質管理の組織構造図（最終版）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #1a202c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        .diagram-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            color: #2c5282;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background-color: #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            position: relative;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+        .card-top {
+            width: 80%;
+            background-color: #c3dafe;
+            text-align: center;
+        }
+        .card-middle-container {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+        .card-middle {
+            width: 48%;
+            background-color: #b2f5ea;
+        }
+        .card-bottom {
+            width: 90%;
+            background-color: #fed7aa;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2a4365;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #a0aec0;
+            padding-bottom: 0.5rem;
+        }
+        .card-body {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .card-body ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .card-body li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .card-body li::before {
+            content: '✅';
+            position: absolute;
+            left: 0;
+            color: #48bb78;
+        }
+        .arrow-down {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 15px solid #4a5568;
+            z-index: 10;
+        }
+        .arrow-middle-left, .arrow-middle-right {
+            position: absolute;
+            bottom: -20px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 15px solid #4a5568;
+            z-index: 10;
+        }
+        .arrow-middle-left { left: 25%; }
+        .arrow-middle-right { left: 75%; }
+        
+        @media (max-width: 768px) {
+            .diagram-title {
+                font-size: 1.5rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .card {
+                padding: 1rem;
+                margin-bottom: 1.5rem;
+            }
+            .card-top { width: 90%; }
+            .card-middle-container {
+                flex-direction: column;
+                margin-bottom: 0;
+            }
+            .card-middle {
+                width: 100%;
+                margin-bottom: 1.5rem;
+            }
+            .card-bottom { width: 100%; }
+            .arrow-down { bottom: -15px; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 10px solid #4a5568; }
+            .arrow-middle-left, .arrow-middle-right { display: none; }
+        }
+    </style>
+</head>
+<body class="p-4 bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="container">
+        <h1 class="diagram-title">品質管理の組織構造図</h1>
+
+        <!-- 品質管理チーム (上層) -->
+        <div class="card card-top relative">
+            <h3 class="text-xl">品質管理チーム</h3>
+            <p class="font-bold mb-2">● 管理対象：事業部責任者・支社長</p>
+            <div class="pyramid-arrow"></div>
+        </div>
+
+        <!-- 事業部責任者と支社長 (中間層) -->
+        <div class="card-middle-container">
+            <!-- 事業部責任者のカード -->
+            <div class="card card-middle relative">
+                <h3 class="text-xl">事業部責任者</h3>
+                <div class="card-body">
+                    <p class="font-bold mb-2">● 主な取り組み：</p>
+                    <ul class="list-none pl-0">
+                        <li>事業部責任者研修（毎月）</li>
+                        <li>運営メンバーの運営陣サーベイ（毎月）</li>
+                        <li>情報セキュリティ管理報告（半年に1度）</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 支社長のカード -->
+            <div class="card card-middle relative">
+                <h3 class="text-xl">支社長</h3>
+                <div class="card-body">
+                    <p class="font-bold mb-2">● 主な取り組み：</p>
+                    <ul class="list-none pl-0">
+                        <li>支社長業務実施チェックリスト（毎月）</li>
+                        <li>TLメンバーの運営陣サーベイ（毎月）</li>
+                    </ul>
+                </div>
+                <div class="arrow-down"></div>
+            </div>
+        </div>
+
+        <!-- チームリーダー (下層) -->
+        <div class="card card-bottom relative">
+            <h3 class="text-xl">チームリーダー (TL)</h3>
+            <div class="card-body">
+                <p class="font-bold mb-2">● 管理対象：現場メンバー</p>
+                <p class="font-bold mb-2">● 主な取り組み：</p>
+                <ul class="list-none pl-0">
+                    <li>チームリーダー登用試験（都度）</li>
+                    <li>ウルサポメンタルヘルスサーベイ（毎月）</li>
+                    <li>コンプラ・ガバナンス・モラル・情報セキュリティーテスト（半年に1度）</li>
+                    <li>組織設計研修（毎月）</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
